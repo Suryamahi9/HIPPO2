@@ -1,0 +1,14 @@
+[
+  { "scrollFrac": ["#anatomy", 0.45], "wait": 600 },
+  { "settle": 120, "pause": true },
+  { "shot": "diag-anatomy-exploded.jpg" },
+  { "eval": "(()=>{const h=window.__hippo;const V=h.camera.position.constructor;const s=h.scene;const parts=h.hippo.parts.map(p=>{const w=p.group.getWorldPosition(new V());const n=w.clone().project(h.camera);return [p.id,+w.x.toFixed(1),+w.y.toFixed(1),+w.z.toFixed(1),+n.x.toFixed(2),+n.y.toFixed(2),p.explode.toArray().map(v=>+v.toFixed(1)).join('/')]});return {sec:+h.scroll.section.toFixed(2),cam:h.camera.position.toArray().map(v=>+v.toFixed(1)),fov:+h.camera.fov.toFixed(1),envI:s.environmentIntensity,key:h.scene.children.length,parts}})()" },
+  { "eval": "(()=>{const h=window.__hippo;h.store.setState({manualExplode:true,exploded:0});return 1})()" },
+  { "resume": true },
+  { "settle": 120, "pause": true },
+  { "shot": "diag-anatomy-assembled.jpg" },
+  { "eval": "(()=>{const h=window.__hippo;h.store.setState({manualExplode:true,exploded:1});return 1})()" },
+  { "resume": true },
+  { "settle": 60, "pause": true },
+  { "eval": "(()=>{const h=window.__hippo;let L=[];h.scene.traverse(o=>{if(o.isLight)L.push([o.type,+o.intensity.toFixed(2),o.position.toArray().map(v=>+v.toFixed(1)).join('/')])});return {lights:L,tone:h.scene.children.find(o=>o.isWebGLRenderer),exp:window.__exp}})()" }
+]

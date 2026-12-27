@@ -1,0 +1,335 @@
+<a class="skip" href="#contact">Skip to contact</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<button hidden id="hold-o" type="button" aria-label="Hold to enter the HIPPO tunnel. Release to return.">Hold</button>
+<div class="return-hint" aria-hidden="true">Release to return</div>
+<div class="scrim" aria-hidden="true"></div>
+<div id="fade" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" aria-label="HIPPO home">HIPPO<span class="brand-dot" aria-hidden="true"></span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#anatomy">The machine</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#roi">ROI</a>
+    <a href="#journey">Journey</a>
+    <a href="#quote">Quote</a>
+    <a href="#contact" class="btn btn-sm">Start a project</a>
+  </nav>
+  <button type="button" class="chip chip-menu" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+</header>
+
+<div class="hotspots" id="hotspots" aria-label="Machine part labels"></div>
+
+<main id="main">
+  <!-- 1 · HERO -->
+  <section class="section sec-hero" id="hero" data-sec="0">
+    <div class="panel panel-left">
+      <p class="eyebrow" data-reveal>Independent creative &amp; performance marketing agency</p>
+      <h1 class="display" data-reveal data-delay="0.1">The Heavyweight<br>Digital Experience<span class="accent">.</span></h1>
+      <p class="lead" data-reveal data-delay="0.2">HIPPO builds brands with thick skin and campaigns that move fast. Strategy, creative, media and measurement engineered as one machine — and you are looking at it.</p>
+      <div class="actions" data-reveal data-delay="0.3">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#anatomy">Explore the sculpture</a>
+      </div>
+      <p class="hint" data-reveal data-delay="0.45">Hold the <kbd>O</kbd> in HIPPO to enter.</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span>Scroll to walk around the machine</div>
+  </section>
+
+  <!-- 2 · MANIFESTO -->
+  <section class="section sec-tall" id="manifesto" data-sec="1">
+    <div class="panel panel-right">
+      <p class="eyebrow" data-reveal>Manifesto</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Heavy enough to carry a brand. Fast enough to chase performance.</h2>
+      <p data-reveal data-delay="0.1">Most agencies choose a lane: the brand people upstairs, the performance people downstairs, and a monthly argument about who gets the credit. HIPPO is built differently. We are independent, senior and deliberately small — one herd in which the strategist who writes the positioning sits next to the buyer who spends the budget.</p>
+      <p data-reveal data-delay="0.15">The rings turn around a shared centre. Brand sets the direction, media builds momentum and creative gives the campaign its distinctive shape. Shared data keeps all three in sync.</p>
+      <div class="stats" data-reveal data-delay="0.2">
+        <div class="stat"><span class="stat-n" data-count="120" data-suffix="+">0</span><span class="stat-l">Campaigns shipped</span></div>
+        <div class="stat"><span class="stat-n" data-count="4.1" data-suffix="x" data-decimals="1">0</span><span class="stat-l">Average blended ROAS</span></div>
+        <div class="stat"><span class="stat-n" data-count="9" data-suffix="">0</span><span class="stat-l">Years independent</span></div>
+      </div>
+      <p class="fine" data-reveal data-delay="0.25">Illustrative agency figures for this demonstration build.</p>
+    </div>
+  </section>
+
+  <!-- 3 · ANATOMY -->
+  <section class="section sec-tall sec-anatomy" id="anatomy" data-sec="2">
+    <div class="panel panel-left">
+      <p class="eyebrow" data-reveal>Inside the sculpture</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Every part has a job.</h2>
+      <p data-reveal data-delay="0.1">Scroll to separate the wheel into eight segments. Drag the slider to reassemble the sculpture, then select a part to see what it does for your marketing.</p>
+      <div class="assembly" data-reveal data-delay="0.15">
+        <div class="assembly-head">
+          <span class="label">Assembly</span>
+          <span class="assembly-val" id="assembly-val">0%</span>
+        </div>
+        <input type="range" id="assembly" min="0" max="100" value="0" step="1" aria-label="Assembly — 0 is fully exploded, 100 is fully assembled">
+        <div class="segmented" role="group" aria-label="Assembly presets">
+          <button type="button" class="seg" data-assembly="0">Explode</button>
+          <button type="button" class="seg" data-assembly="50">Half</button>
+          <button type="button" class="seg" data-assembly="100">Assemble</button>
+        </div>
+      </div>
+      <div class="finishes" data-reveal data-delay="0.2">
+        <span class="label">Finish</span>
+        <div class="swatches" id="finishes" role="radiogroup" aria-label="Shell finish"></div>
+        <p class="fine" id="finish-desc">Aerospace-grade shell. The default heavyweight.</p>
+      </div>
+      <div class="part-info" id="part-info" data-reveal data-delay="0.25" aria-live="polite">
+        <p class="label">Select a part</p>
+        <div class="part-list" id="part-list" role="list"></div>
+        <div class="part-card" id="part-card" hidden>
+          <p class="part-name" id="part-name"></p>
+          <p class="part-role" id="part-role"></p>
+          <p class="part-service" id="part-service"></p>
+          <p class="part-detail" id="part-detail"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · SERVICES -->
+  <section class="section sec-tall" id="services" data-sec="3">
+    <div class="panel panel-right">
+      <p class="eyebrow" data-reveal>Services</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Six disciplines. One machine.</h2>
+      <p data-reveal data-delay="0.1">Choose a discipline and the machine pulls the part that delivers it out of the assembly for inspection.</p>
+      <div class="service-list" id="service-list" data-reveal data-delay="0.15" role="list"></div>
+      <div class="service-card" id="service-card" data-reveal data-delay="0.2" aria-live="polite">
+        <p class="label" id="service-tag">Select a discipline</p>
+        <p class="service-name" id="service-name">Brand &amp; Positioning</p>
+        <p id="service-text">Positioning, messaging, identity systems and brand architecture that give performance teams something worth scaling.</p>
+        <ul class="ticks" id="service-deliverables"></ul>
+        <a class="btn btn-sm" href="#quote" id="service-quote">Add to a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · WORK -->
+  <section class="section sec-tall sec-gallery" id="work" data-sec="4">
+    <div class="panel panel-left panel-narrow">
+      <p class="eyebrow" data-reveal>Selected work</p>
+      <h2 class="h2" data-reveal data-delay="0.05">The herd's work.</h2>
+      <p data-reveal data-delay="0.1">Drag to turn the gallery. Select a slab to read the challenge, the approach and the numbers.</p>
+      <ol class="case-index" id="case-index" data-reveal data-delay="0.15" aria-label="Case studies"></ol>
+      <p class="fine" data-reveal data-delay="0.2">Illustrative projects and figures for this demonstration build.</p>
+    </div>
+  </section>
+
+  <!-- 6 · ROI -->
+  <section class="section" id="roi" data-sec="5">
+    <div class="panel panel-left">
+      <p class="eyebrow" data-reveal>Heavyweight maths</p>
+      <h2 class="h2" data-reveal data-delay="0.05">What could your budget lift?</h2>
+      <p data-reveal data-delay="0.1">Set your monthly media investment and tune the funnel assumptions to your own data. The titanium bars on the floor grow with each stage of the funnel.</p>
+      <div class="tool" data-reveal data-delay="0.15">
+        <div class="field">
+          <div class="field-head"><label for="roi-spend">Monthly media investment</label><output id="roi-spend-out">€10,000</output></div>
+          <input type="range" id="roi-spend" min="1000" max="200000" step="500" value="10000">
+        </div>
+        <div class="grid-2">
+          <div class="field"><div class="field-head"><label for="roi-cpm">CPM</label><output id="roi-cpm-out">€8.00</output></div><input type="range" id="roi-cpm" min="1" max="40" step="0.5" value="8"></div>
+          <div class="field"><div class="field-head"><label for="roi-ctr">Click-through rate</label><output id="roi-ctr-out">1.2%</output></div><input type="range" id="roi-ctr" min="0.1" max="8" step="0.1" value="1.2"></div>
+          <div class="field"><div class="field-head"><label for="roi-cvr">Conversion rate</label><output id="roi-cvr-out">2.0%</output></div><input type="range" id="roi-cvr" min="0.1" max="10" step="0.1" value="2"></div>
+          <div class="field"><div class="field-head"><label for="roi-aov">Average order value</label><output id="roi-aov-out">€120</output></div><input type="range" id="roi-aov" min="10" max="2000" step="10" value="120"></div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span class="kpi-n" id="roi-revenue">€0</span><span class="kpi-l">Monthly revenue</span></div>
+          <div class="kpi"><span class="kpi-n accent" id="roi-roas">0.0x</span><span class="kpi-l">ROAS</span></div>
+          <div class="kpi"><span class="kpi-n" id="roi-cpa">€0</span><span class="kpi-l">Cost per conversion</span></div>
+        </div>
+        <table class="table" id="roi-table">
+          <thead><tr><th scope="col">Stage</th><th scope="col">Volume</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="scenarios" id="roi-scenarios"></div>
+        <p class="fine">Planning defaults, not benchmarks. Edit every assumption to your own data before using these figures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · JOURNEY -->
+  <section class="section sec-tall" id="journey" data-sec="6">
+    <div class="panel panel-right">
+      <p class="eyebrow" data-reveal>Your route through the machine</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Three questions. A 90-day plan.</h2>
+      <div class="quiz" data-reveal data-delay="0.1">
+        <fieldset class="q"><legend>What matters most right now?</legend>
+          <div class="options" data-q="goal">
+            <label><input type="radio" name="goal" value="leads"><span>Qualified leads</span></label>
+            <label><input type="radio" name="goal" value="ecommerce" checked><span>E-commerce revenue</span></label>
+            <label><input type="radio" name="goal" value="awareness"><span>Brand awareness</span></label>
+            <label><input type="radio" name="goal" value="growth"><span>Full-funnel growth</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend>Where is your team today?</legend>
+          <div class="options" data-q="stage">
+            <label><input type="radio" name="stage" value="startup" checked><span>Starting out</span></label>
+            <label><input type="radio" name="stage" value="scaleup"><span>Scaling</span></label>
+            <label><input type="radio" name="stage" value="enterprise"><span>Established team</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend>Monthly marketing budget</legend>
+          <input type="range" id="journey-budget" min="2000" max="60000" step="1000" value="10000" aria-label="Monthly marketing budget">
+          <output id="journey-budget-out">€10,000 / month</output>
+        </fieldset>
+      </div>
+      <div class="plan" id="plan" data-reveal data-delay="0.15" aria-live="polite"></div>
+      <div class="actions"><button type="button" class="btn" id="plan-to-quote">Use this plan in the quote builder</button></div>
+    </div>
+  </section>
+
+  <!-- 8 · AUDIT -->
+  <section class="section" id="audit" data-sec="7">
+    <div class="panel panel-left">
+      <p class="eyebrow" data-reveal>Inspect</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Request a website audit.</h2>
+      <p data-reveal data-delay="0.1">A HIPPO strategist reviews your tracking, page speed, conversion paths and paid-media readiness, then sends a prioritised list of fixes and opportunities.</p>
+      <form class="tool form" id="audit-form" data-reveal data-delay="0.15" novalidate>
+        <div class="field"><label for="audit-url">Website URL</label><input type="url" id="audit-url" name="url" required placeholder="https://yourcompany.com" autocomplete="url"><p class="err" id="audit-url-err" hidden>Enter a valid URL starting with http:// or https://.</p></div>
+        <div class="grid-2">
+          <div class="field"><label for="audit-name">Name</label><input type="text" id="audit-name" name="name" required autocomplete="name"><p class="err" hidden>Enter your name.</p></div>
+          <div class="field"><label for="audit-email">Work email</label><input type="email" id="audit-email" name="email" required autocomplete="email"><p class="err" hidden>Enter a valid email address.</p></div>
+        </div>
+        <div class="field"><label for="audit-goal">What should the site do more of?</label><select id="audit-goal" name="goal"><option>Generate leads</option><option>Sell products</option><option>Book calls</option><option>Build an audience</option></select></div>
+        <div class="actions">
+          <button type="submit" class="btn">Request the audit</button>
+          <button type="button" class="btn btn-ghost" id="audit-mail">Send by email instead</button>
+        </div>
+        <p class="fine">This demonstration stores requests in your browser only and offers an email hand-off. Connect a form endpoint for live capture.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9 · QUOTE -->
+  <section class="section sec-tall" id="quote" data-sec="8">
+    <div class="panel panel-right">
+      <p class="eyebrow" data-reveal>Build your heavyweight</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Interactive quotation.</h2>
+      <p data-reveal data-delay="0.1">Pick the disciplines you need. Each one drops a titanium block onto the scale.</p>
+      <div class="tool" data-reveal data-delay="0.15">
+        <div class="quote-lines" id="quote-lines"></div>
+        <div class="grid-2">
+          <div class="field"><label for="quote-tier">Engagement tier</label><select id="quote-tier"><option value="essential">Essential</option><option value="advanced" selected>Advanced</option><option value="heavyweight">Heavyweight</option></select></div>
+          <div class="field"><label for="quote-term">Contract term</label><select id="quote-term"><option value="3">3 months</option><option value="6">6 months (−5%)</option><option value="12" selected>12 months (−10%)</option></select></div>
+        </div>
+        <div class="quote-total">
+          <div><span class="kpi-n accent" id="quote-monthly">€0</span><span class="kpi-l">per month</span></div>
+          <div><span class="kpi-n" id="quote-setup">€0</span><span class="kpi-l">one-off setup</span></div>
+          <div><span class="kpi-n" id="quote-year">€0</span><span class="kpi-l">first 12 months</span></div>
+        </div>
+        <p class="fine" id="quote-ref">Reference —</p>
+        <div class="actions">
+          <button type="button" class="btn" id="quote-to-proposal">Turn into a proposal</button>
+          <button type="button" class="btn btn-ghost" id="quote-mail">Email this quote</button>
+        </div>
+        <p class="fine">Indicative retainer figures for the demonstration. Media spend is billed directly to you, never marked up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · PROPOSAL -->
+  <section class="section" id="proposal" data-sec="9">
+    <div class="panel panel-left">
+      <p class="eyebrow" data-reveal>Project proposal generator</p>
+      <h2 class="h2" data-reveal data-delay="0.05">A first draft, before the first call.</h2>
+      <p data-reveal data-delay="0.1">Combine your plan and quotation into a structured proposal document you can print, download and share.</p>
+      <form class="tool form" id="proposal-form" data-reveal data-delay="0.15" novalidate>
+        <div class="grid-2">
+          <div class="field"><label for="prop-name">Your name</label><input type="text" id="prop-name" required autocomplete="name"><p class="err" hidden>Enter your name.</p></div>
+          <div class="field"><label for="prop-company">Company</label><input type="text" id="prop-company" autocomplete="organization"></div>
+        </div>
+        <div class="field"><label for="prop-email">Work email</label><input type="email" id="prop-email" required autocomplete="email"><p class="err" hidden>Enter a valid email address.</p></div>
+        <div class="field"><label for="prop-goal">Primary goal</label><select id="prop-goal"><option>Generate qualified leads</option><option>Grow e-commerce revenue</option><option>Build brand awareness</option><option>Full-funnel growth</option></select></div>
+        <div class="field"><label for="prop-services">Scope (from the quote builder)</label><textarea id="prop-services" rows="3" readonly></textarea></div>
+        <div class="field"><label for="prop-notes">Anything else we should know?</label><textarea id="prop-notes" rows="3" placeholder="Timeline, markets, stakeholders…"></textarea></div>
+        <div class="actions"><button type="submit" class="btn">Generate proposal</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 11 · CONTACT -->
+  <section class="section sec-contact" id="contact" data-sec="10">
+    <div class="panel panel-right">
+      <p class="eyebrow" data-reveal>Start a project</p>
+      <h2 class="h2" data-reveal data-delay="0.05">Put the machine to work.</h2>
+      <p data-reveal data-delay="0.1">Tell us where you are and where you need to be. A senior strategist replies within one working day.</p>
+      <form class="tool form" id="contact-form" data-reveal data-delay="0.15" novalidate>
+        <div class="grid-2">
+          <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" required autocomplete="name"><p class="err" hidden>Enter your name.</p></div>
+          <div class="field"><label for="c-company">Company</label><input type="text" id="c-company" autocomplete="organization"></div>
+        </div>
+        <div class="field"><label for="c-email">Work email</label><input type="email" id="c-email" required autocomplete="email"><p class="err" hidden>Enter a valid email address.</p></div>
+        <div class="field"><label for="c-message">What are you trying to move?</label><textarea id="c-message" rows="4" required placeholder="Goals, budget range, timing…"></textarea><p class="err" hidden>Tell us a little about the project.</p></div>
+        <div class="actions"><button type="submit" class="btn">Send to a strategist</button><button type="button" class="btn btn-ghost" id="contact-mail">Send by email instead</button></div>
+        <p class="fine">Stored in this browser for the demonstration, with an email hand-off. Connect a form endpoint for live capture.</p>
+      </form>
+      <address class="address" data-reveal data-delay="0.2">
+        <span>hello@hippo.agency</span>
+        <span>Dublin · Remote across Europe</span>
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">HIPPO<span class="brand-dot" aria-hidden="true"></span></div>
+  <p>Independent creative &amp; performance marketing agency. Built with real geometry, real materials and a kinetic sculpture that responds to your cursor.</p>
+  <div class="footer-meta">
+    <span>© 2026 HIPPO</span>
+    <button type="button" class="link" id="open-assistant-footer">Ask the assistant</button>
+    <button type="button" class="link" id="export-leads">Export saved requests (JSON)</button>
+    <span>No tracking scripts</span>
+  </div>
+</footer>
+
+<button type="button" class="fab" id="assistant-fab" aria-expanded="false" aria-controls="assistant">
+  <span class="fab-dot" aria-hidden="true"></span>Ask HIPPO
+</button>
+
+<aside class="assistant" id="assistant" role="dialog" aria-label="HIPPO assistant" aria-hidden="true">
+  <div class="assistant-head">
+    <div><strong>HIPPO assistant</strong><span class="fine">Runs locally · nothing you type leaves this page</span></div>
+    <button type="button" class="icon-btn" id="assistant-close" aria-label="Close assistant">×</button>
+  </div>
+  <div class="assistant-log" id="assistant-log" aria-live="polite"></div>
+  <div class="assistant-suggest" id="assistant-suggest"></div>
+  <form class="assistant-form" id="assistant-form">
+    <label class="sr-only" for="assistant-input">Message the HIPPO assistant</label>
+    <input type="text" id="assistant-input" placeholder="Ask about services, pricing, ROI…" autocomplete="off">
+    <button type="submit" class="btn btn-sm">Send</button>
+  </form>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-box">
+    <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close case study">×</button>
+    <p class="eyebrow" id="modal-sector"></p>
+    <h3 class="h3" id="modal-title"></h3>
+    <p class="fine" id="modal-services"></p>
+    <h4>Challenge</h4><p id="modal-challenge"></p>
+    <h4>Approach</h4><p id="modal-approach"></p>
+    <div class="results" id="modal-results"></div>
+    <p class="fine">Illustrative case data for this demonstration build.</p>
+  </div>
+</div>
+
+<div class="doc-overlay" id="doc-overlay" role="dialog" aria-modal="true" aria-labelledby="doc-title" aria-hidden="true">
+  <div class="doc-box">
+    <div class="doc-toolbar">
+      <strong id="doc-title">Project proposal</strong>
+      <div class="actions">
+        <button type="button" class="btn btn-sm" id="doc-print">Print / Save as PDF</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="doc-download">Download text</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="doc-mail">Email</button>
+        <button type="button" class="icon-btn" id="doc-close" aria-label="Close proposal">×</button>
+      </div>
+    </div>
+    <div class="doc" id="doc"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="perf" id="perf" aria-hidden="true" hidden></div>

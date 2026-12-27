@@ -1,0 +1,9 @@
+[
+  { "wait": 2500, "settle": 120, "pause": true, "shot": "01-hero.jpg",
+    "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();const c=h.camera.position;return {tier:s.tier,sec:+h.scroll.section.toFixed(2),cam:[+c.x.toFixed(2),+c.y.toFixed(2),+c.z.toFixed(2)]}})()" },
+  { "scrollFrac": ["#anatomy", 0.5], "wait": 700 },
+  { "settle": 100, "pause": true, "shot": "03-anatomy.jpg" },
+  { "scrollCenter": "#work", "wait": 700 },
+  { "settle": 100, "pause": true, "shot": "05-work.jpg",
+    "eval": "(()=>{const h=window.__hippo;const g=h.gallery;const c=h.camera;const dir=new (h.camera.position.constructor)(0,0,-1).applyQuaternion(c.quaternion);return {sec:+h.scroll.section.toFixed(2),rot:+g.rotation.toFixed(3),cam:[+c.position.x.toFixed(2),+c.position.y.toFixed(2),+c.position.z.toFixed(2)],dir:[+dir.x.toFixed(2),+dir.y.toFixed(2),+dir.z.toFixed(2)],slabs:g.slabs.map(s=>{const p=s.mesh.getWorldPosition(new (h.camera.position.constructor)());return [+p.x.toFixed(1),+p.z.toFixed(1)]})}})()" }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "wait": 2500,
+  "settle": 120,
+  "pause": true,
+  "shot": "01-hero.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {tier:s.tier,sec:+h.scroll.section.toFixed(2),intro:s.introDone,exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#manifesto",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "02-manifesto.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollFrac": [
+   "#anatomy",
+   0.45
+  ],
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "03-anatomy.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#services",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "04-services.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#work",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "05-work.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#roi",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "06-roi.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#journey",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "07-journey.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#audit",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "08-audit.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#quote",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "09-quote.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#proposal",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "10-proposal.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ },
+ {
+  "scrollCenter": "#contact",
+  "wait": 700
+ },
+ {
+  "settle": 100,
+  "pause": true,
+  "shot": "11-contact.jpg",
+  "eval": "(()=>{const h=window.__hippo;const s=h.store.getState();return {sec:+h.scroll.section.toFixed(2),exploded:+s.exploded.toFixed(2),probe:h.probe()}})()"
+ }
+]

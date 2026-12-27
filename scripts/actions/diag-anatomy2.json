@@ -1,0 +1,6 @@
+[
+  { "scrollFrac": ["#anatomy", 0.5], "wait": 500 },
+  { "settle": 120, "pause": true },
+  { "shot": "diag-anatomy-2.jpg" },
+  { "eval": "(()=>{const h=window.__hippo;const V=h.camera.position.constructor;const d=new V(0,0,-1).applyQuaternion(h.camera.quaternion);const ps=h.hippo.parts.map(p=>{const n=p.group.getWorldPosition(new V()).project(h.camera);return p.id+':'+n.x.toFixed(2)+','+n.y.toFixed(2)});return {sec:+h.scroll.section.toFixed(2),cam:h.camera.position.toArray().map(v=>+v.toFixed(1)),dir:d.toArray().map(v=>+v.toFixed(2)),fov:+h.camera.fov.toFixed(1),fade:document.getElementById('fade').style.opacity,exploded:h.store.getState().exploded,ps}})()" }
+]
