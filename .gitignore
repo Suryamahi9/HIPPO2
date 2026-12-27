@@ -1,0 +1,9 @@
+node_modules/
+/.npm-local/
+/app/dist/
+/app/studio/
+/download/
+*.log
+.env
+.env.*
+!.env.example
