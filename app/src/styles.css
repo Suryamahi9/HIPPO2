@@ -285,6 +285,13 @@ input.invalid, textarea.invalid { border-color: var(--orange); }
 
 /* ---------- footer ---------- */
 .footer { position: relative; z-index: 2; padding: 40px var(--pad) 32px; background: linear-gradient(180deg, rgba(7,7,8,0) 0%, rgba(7,7,8,.62) 30%); }
+.answers { padding: 28px 0 56px; max-width: 980px; }
+.answers h2 { font-size: clamp(26px,4vw,52px); line-height: 1.06; letter-spacing: -.04em; margin: 0 0 30px; }
+.answers details { border-top: 1px solid var(--line); }
+.answers details:last-child { border-bottom: 1px solid var(--line); }
+.answers summary { font-size: clamp(17px,2vw,22px); font-weight: bold; cursor: pointer; padding: 22px 0; }
+.footer .answers p { margin: 0 0 24px; font-size: 16px; max-width: 70ch; line-height: 1.6; }
+.answers a, .address a, .panel p a, .footer p a { text-underline-offset: .2em; overflow-wrap: anywhere; }
 .footer-brand { font-weight: 900; font-size: 40px; letter-spacing: -0.03em; }
 .footer p { max-width: 56ch; color: var(--ivory-70); font-size: 14px; }
 .footer-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font: 500 12px var(--mono); color: var(--ivory-45); }

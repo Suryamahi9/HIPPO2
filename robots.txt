@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /scripts/
+
+Sitemap: https://hippo2-lake.vercel.app/sitemap.xml

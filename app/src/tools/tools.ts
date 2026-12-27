@@ -48,7 +48,7 @@ export function makeLead(type: Lead['type'], data: { name: string; email: string
   return { type, name: data.name, email: data.email, company: data.company ?? '', summary: data.summary, createdAt: new Date().toISOString() };
 }
 
-export const CONTACT_EMAIL = 'hello@hippo.agency'; // demo address — replace with the agency mailbox
+export const CONTACT_EMAIL = 'hippoagency@gmail.com';
 
 export function mailto(subject: string, body: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

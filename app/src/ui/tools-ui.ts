@@ -295,9 +295,9 @@ export class ToolsUI {
       };
       getState().addLead(makeLead(type, { name: d.name, email: d.email, company: d.company, summary: summary(d) }));
       const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
-      btn.textContent = type === 'audit' ? 'Audit requested ✓' : 'Sent ✓';
+      btn.textContent = 'Saved locally ✓';
       btn.disabled = true;
-      toast(type === 'audit' ? 'Audit request saved in this browser. Use "Send by email" to deliver it.' : 'Message saved in this browser. A strategist replies within one working day.');
+      toast('Saved in this browser. Open the email draft and send it to reach HIPPO.');
     });
     const mailBtn = $(type === 'audit' ? '#audit-mail' : '#contact-mail');
     mailBtn?.addEventListener('click', () => {

@@ -2,7 +2,7 @@
 // keyword sets against the visitor's message and returns an answer from the agency knowledge base.
 // It can also trigger real tools (open the quote builder, prefill the journey, jump to a section).
 import { CASES, SERVICES } from '../content';
-import { DEFAULT_ROI, computeRoi } from './tools';
+import { CONTACT_EMAIL, DEFAULT_ROI, computeRoi } from './tools';
 
 export interface AssistantAction {
   label: string;
@@ -124,7 +124,7 @@ const intents: Intent[] = [
     keywords: ['contact', 'email', 'call', 'talk', 'human', 'meeting', 'book', 'speak', 'hire'],
     weight: 1.5,
     answer: () => ({
-      text: 'The fastest route is the contact form — a strategist replies within one working day. For audits, use the audit request and include the site URL.',
+      text: `Email ${CONTACT_EMAIL} with your goals and timeline. For audits, include the website URL. The contact form opens an email draft for you to send.`,
       actions: [{ label: 'Go to contact', run: 'scroll:contact' }],
     }),
   },
