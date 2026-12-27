@@ -58,7 +58,7 @@ button { cursor: pointer; }
   letter-spacing: .1em;
   text-transform: uppercase;
   cursor: zoom-in;
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-touch-callout: none;
   transition: scale .24s, opacity .18s;
@@ -36137,7 +36137,15 @@ void main() {
       this.camera = new PerspectiveCamera(38, 1, 0.1, 160);
       this.camera.position.set(4, 2, 8);
       this.resize();
-      window.addEventListener("resize", () => this.resize());
+      const touch = matchMedia("(pointer: coarse)").matches;
+      let pendingResize;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(pendingResize);
+        if (innerWidth === this.width && innerHeight === this.height) return;
+        if (touch && innerWidth === this.width) {
+          pendingResize = window.setTimeout(() => this.resize(), 200);
+        } else this.resize();
+      });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) this.stop();
         else this.start();
@@ -36260,7 +36268,7 @@ void main() {
     tier;
     constructor() {
       const override = new URLSearchParams(location.search).get("tier");
-      this.tier = override === "low" || override === "medium" ? override : "high";
+      this.tier = override === "low" || override === "medium" || override === "high" ? override : matchMedia("(pointer: coarse)").matches ? "medium" : "high";
     }
   };
 
@@ -47762,7 +47770,9 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
       this.sections = sections2;
       this.progress = sections2.map(() => 0);
       this.reduced = reduced2;
-      if (!reduced2) {
+      if (matchMedia("(pointer: coarse)").matches) {
+        ScrollTrigger2.config({ ignoreMobileResize: true });
+      } else if (!reduced2) {
         this.lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.2 });
         this.lenis.on("scroll", ScrollTrigger2.update);
         gsapWithCSS.ticker.add((time) => this.lenis?.raf(time * 1e3));
@@ -47801,8 +47811,9 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
       if (this.lenis) this.lenis.scrollTo(target, { offset, duration: 1.4 });
       else {
         const el2 = typeof target === "string" ? document.querySelector(target) : target;
-        if (typeof target === "number") window.scrollTo({ top: target, behavior: "auto" });
-        else if (el2 instanceof HTMLElement) window.scrollTo({ top: el2.offsetTop + offset, behavior: "auto" });
+        const behavior = this.reduced ? "auto" : "smooth";
+        if (typeof target === "number") window.scrollTo({ top: target, behavior });
+        else if (el2 instanceof HTMLElement) window.scrollTo({ top: el2.getBoundingClientRect().top + window.scrollY + offset, behavior });
       }
     }
     /** Instant scroll (test harness, reduced motion, keyboard jumps): no smoothing. */
@@ -47900,6 +47911,7 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
       this.lastMoveT = now;
       this.dirty = true;
       if (this.down && e.pointerId === this.down.pointerId) {
+        if (e.pointerType === "touch" && !this.dragging && Math.abs(e.clientY - this.down.y) > Math.abs(e.clientX - this.down.x)) return;
         const dx = e.clientX - this.last.x;
         const dy = e.clientY - this.last.y;
         this.moved += Math.abs(dx) + Math.abs(dy);
@@ -51175,7 +51187,7 @@ Typical deliverables: ${s.deliverables.join(", ")}.`,
       }
     });
     sm.start();
-    window.addEventListener("resize", () => scroll.measure());
+    sm.onResize.push(() => scroll.measure());
     scroll.measure();
     window.__hippo = {
       scene: sm.scene,

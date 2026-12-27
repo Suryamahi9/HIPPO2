@@ -20,7 +20,10 @@ export class ScrollDirector {
     this.sections = sections;
     this.progress = sections.map(() => 0);
     this.reduced = reduced;
-    if (!reduced) {
+    // Leave touch panning and momentum entirely to the browser.
+    if (matchMedia('(pointer: coarse)').matches) {
+      ScrollTrigger.config({ ignoreMobileResize: true });
+    } else if (!reduced) {
       this.lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.2 });
       this.lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add((time) => this.lenis?.raf(time * 1000));
@@ -63,8 +66,9 @@ export class ScrollDirector {
     if (this.lenis) this.lenis.scrollTo(target, { offset, duration: 1.4 });
     else {
       const el = typeof target === 'string' ? document.querySelector(target) : target;
-      if (typeof target === 'number') window.scrollTo({ top: target, behavior: 'auto' });
-      else if (el instanceof HTMLElement) window.scrollTo({ top: el.offsetTop + offset, behavior: 'auto' });
+      const behavior = this.reduced ? 'auto' : 'smooth';
+      if (typeof target === 'number') window.scrollTo({ top: target, behavior });
+      else if (el instanceof HTMLElement) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior });
     }
   }
 

@@ -32,13 +32,15 @@ export class PerformanceMonitor {
   }
 }
 
-// Lower tiers remain available to the screenshot harness via the URL.
+// Keep explicit tiers available to the screenshot harness.
 export class QualityManager {
   readonly monitor = new PerformanceMonitor();
   readonly tier: QualityTier;
 
   constructor() {
     const override = new URLSearchParams(location.search).get('tier');
-    this.tier = override === 'low' || override === 'medium' ? override : 'high';
+    this.tier = override === 'low' || override === 'medium' || override === 'high'
+      ? override
+      : matchMedia('(pointer: coarse)').matches ? 'medium' : 'high';
   }
 }

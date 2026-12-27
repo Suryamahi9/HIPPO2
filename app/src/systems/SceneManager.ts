@@ -37,7 +37,16 @@ export class SceneManager {
     this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 160);
     this.camera.position.set(4, 2, 8);
     this.resize();
-    window.addEventListener('resize', () => this.resize());
+    const touch = matchMedia('(pointer: coarse)').matches;
+    let pendingResize: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(pendingResize);
+      if (innerWidth === this.width && innerHeight === this.height) return;
+      // Browser chrome animates during a swipe. Allocate render targets once it settles.
+      if (touch && innerWidth === this.width) {
+        pendingResize = window.setTimeout(() => this.resize(), 200);
+      } else this.resize();
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.stop();
       else this.start();

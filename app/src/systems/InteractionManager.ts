@@ -70,6 +70,8 @@ export class InteractionManager {
     this.lastMoveT = now;
     this.dirty = true;
     if (this.down && e.pointerId === this.down.pointerId) {
+      if (e.pointerType === 'touch' && !this.dragging &&
+          Math.abs(e.clientY - this.down.y) > Math.abs(e.clientX - this.down.x)) return;
       const dx = e.clientX - this.last.x;
       const dy = e.clientY - this.last.y;
       this.moved += Math.abs(dx) + Math.abs(dy);

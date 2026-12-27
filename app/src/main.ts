@@ -326,7 +326,7 @@ if (!document.documentElement.classList.contains('no-gl')) {
     },
   });
   sm.start();
-  window.addEventListener('resize', () => scroll.measure());
+  sm.onResize.push(() => scroll.measure());
   scroll.measure();
 
   // test / automation hook
